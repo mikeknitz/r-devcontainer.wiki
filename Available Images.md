@@ -1,9 +1,5 @@
-<details style="margin-bottom:10px;">
-<summary style="color:black;">
-
-<span><b>knitz/r-devcontainer:r441-amd64-2024-09-09</b></span>
-
-</summary>
+<details>
+<b>knitz/r-devcontainer:r441-amd64-2024-09-09</b>
 
 - Image built on 2024-09-10
 - Architecture: `linux/amd64`
