@@ -144,3 +144,56 @@ touch .devcontainer/devcontainer.json
 - Size (uncompressed): 5.33GB
 - Repo commit: 1e4754f75517b315b7ab3f44623762aaa223d804
 - `start-rstudio` starts rserver on port 8787
+
+### Included software, configuration, and R packages
+
+- zsh as default shell
+- devcontainer features and software
+  - [common-utils · devcontainers/features · GitHub](https://github.com/devcontainers/features/tree/main/src/common-utils)
+  - [git · devcontainers/features · GitHub](https://github.com/devcontainers/features/tree/main/src/git)
+  - [pandoc · rocker-org/devcontainer-features · GitHub](https://github.com/rocker-org/devcontainer-features/tree/main/src/pandoc)
+  - [quarto-cli · rocker-org/devcontainer-features · GitHub](https://github.com/rocker-org/devcontainer-features/tree/main/src/quarto-cli)
+  - [rstudio-server · rocker-org/devcontainer-features · GitHub](https://github.com/rocker-org/devcontainer-features/tree/main/src/rstudio-server)
+  - [neovim · duduribeiro/devcontainer-features · GitHub](https://github.com/duduribeiro/devcontainer-features/tree/main/src/neovim)
+  - [tmux · duduribeiro/devcontainer-features · GitHub](https://github.com/duduribeiro/devcontainer-features/tree/main/src/tmux)
+  - [neofetch · devcontainers-contrib/features · GitHub](https://github.com/devcontainers-contrib/features/tree/main/src/neofetch)
+  - Chromium
+  - [TinyTeX](https://yihui.org/tinytex/)
+  - [radian](https://github.com/randy3k/radian)
+- Configuration
+  - `~/.lintr`
+  - `~/.Rprofile`
+  - `~/.zshrc`
+  - `~/.config/rstudio/rstudio-prefs.json`
+- R CRAN packages
+  - tidyverse
+  - devtools
+  - languageserver
+  - httpgd
+  - extrafont
+  - Cairo
+  - BiocManager
+  - Seurat
+  - [presto](https://github.com/immunogenomics/presto)
+  - clustree
+  - DT
+  - ggh4x
+  - ggsci
+  - ggpubr
+  - ggplotify
+  - HGNChelper
+  - openxlsx
+  - ggnewscale
+  - ggbeeswarm
+  - dendsort
+  - msigdbr
+  - hdf5r
+- R Bioconductor packages
+  - SummarizedExperiment
+  - AnnotationDbi
+  - org.Hs.eg.db
+  - org.Mm.eg.db
+  - DESeq2
+  - clusterProfiler
+  - ComplexHeatmap
+  - 
