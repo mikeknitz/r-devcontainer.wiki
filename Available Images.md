@@ -26,6 +26,8 @@ When using Windows, use `wsl` to enter a bash shell first before entering these 
 
 ## `knitz/r-devcontainer:r441-amd64-2024-09-09`
 
+<br>
+
 ### Pull image
 
 ``` bash
