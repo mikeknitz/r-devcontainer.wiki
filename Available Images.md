@@ -1,7 +1,7 @@
 <details style="margin-bottom:10px;">
 <summary style="color:black;">
 
-<b style="display:inline;">knitz/r-devcontainer:r441-amd64-2024-09-09</b>
+<span><b>knitz/r-devcontainer:r441-amd64-2024-09-09</b></span>
 
 </summary>
 
