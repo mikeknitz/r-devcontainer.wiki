@@ -50,6 +50,8 @@ docker run -it --rm \
   knitz/r-devcontainer:r441-amd64-2024-09-09
 ```
 
+<br>
+
 - Named, persistent container in background with rserver running
 - `docker stop <container-id>` when done to stop
 - `docker start <container-id>` to start it again
@@ -63,6 +65,8 @@ docker run -d \
   -p 8787:8787 \
   knitz/r-devcontainer:r441-amd64-2024-09-09 start-rstudio
 ```
+
+<br>
 
 - Named, persistent container and open up a terminal
 - Run `start-rstudio` inside container to start rserver
