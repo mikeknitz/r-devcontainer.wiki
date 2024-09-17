@@ -2,9 +2,6 @@
 
 - [Configurable options in commands](#configurable-options-in-commands)
 - [`knitz/r-devcontainer:r441-amd64-2024-09-09`](#knitzr-devcontainerr441-amd64-2024-09-09)
-  - [Usage from terminal](#usage-from-terminal)
-  - [Usage from VS Code](#usage-from-vs-code)
-  - [Info](#info)
 
 ## Configurable options in commands
 
