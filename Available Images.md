@@ -50,7 +50,7 @@ docker run -d --rm \
   start-rstudio
 ```
 
-<br>
+---
 
 - Disposable container and open up a terminal
 - Run `start-rstudio` inside container to start rserver
