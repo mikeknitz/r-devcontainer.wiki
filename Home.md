@@ -1,1 +1,1 @@
-- [[Available Iamges]]
+- [[Available Images]]
