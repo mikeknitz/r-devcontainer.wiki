@@ -84,7 +84,7 @@ docker run -d \
 docker run -it \
   --name "my-container" \
   -v "$(pwd):/workspaces/$(basename "$(pwd)")" \
-  -w /workspaces/$(basename "$(pwd)") \
+  -w "/workspaces/$(basename "$(pwd)") \
   -p 8787:8787 \
   knitz/r-devcontainer:r441-amd64-2024-09-09
 ```
@@ -196,4 +196,3 @@ touch .devcontainer/devcontainer.json
   - DESeq2
   - clusterProfiler
   - ComplexHeatmap
-  - 
