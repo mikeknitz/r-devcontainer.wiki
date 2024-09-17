@@ -22,6 +22,12 @@ When using Windows, use `wsl` to enter a bash shell first before entering these 
 
 ## `knitz/r-devcontainer:r441-amd64-2024-09-09`
 
+### Pull image
+
+``` bash
+docker pull knitz/r-devcontainer:r441-amd64-2024-09-09
+```
+
 ### Usage from terminal
 
 - Disposable container in background with rserver running
