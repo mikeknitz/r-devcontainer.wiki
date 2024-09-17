@@ -1,5 +1,7 @@
 <details>
+<summary>
 <b>knitz/r-devcontainer:r441-amd64-2024-09-09</b>
+</summary>
 
 - Image built on 2024-09-10
 - Architecture: `linux/amd64`
