@@ -36,6 +36,8 @@ docker pull knitz/r-devcontainer:r441-amd64-2024-09-09
 
 ### Usage from terminal
 
+<br>
+
 - Disposable container in background with rserver running
 - `docker stop <container-id>` when done to stop & remove container
 
@@ -94,6 +96,8 @@ docker run -it \
   -p 8787:8787 \
   knitz/r-devcontainer:r441-amd64-2024-09-09
 ```
+
+<br>
 
 ### Usage from VS Code
 
