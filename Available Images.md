@@ -3,6 +3,8 @@
 - [Configurable options in commands](#configurable-options-in-commands)
 - [`knitz/r-devcontainer:r441-amd64-2024-09-09`](#knitzr-devcontainerr441-amd64-2024-09-09)
 
+<br>
+
 ## Configurable options in commands
 
 - `--name` = name of created container
