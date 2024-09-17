@@ -22,6 +22,8 @@ Typically I'll bind mount the working directory into `/workspaces/` in the conta
 
 When using Windows, use `wsl` to enter a bash shell first before entering these commands.
 
+<br>
+
 ## `knitz/r-devcontainer:r441-amd64-2024-09-09`
 
 ### Pull image
@@ -29,6 +31,8 @@ When using Windows, use `wsl` to enter a bash shell first before entering these 
 ``` bash
 docker pull knitz/r-devcontainer:r441-amd64-2024-09-09
 ```
+
+<br>
 
 ### Usage from terminal
 
