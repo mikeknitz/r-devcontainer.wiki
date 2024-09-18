@@ -1,6 +1,7 @@
 ## In this page
 
 - [Configurable options in commands](#configurable-options-in-commands)
+- [`knitz/r-devcontainer:r441-amd64-2024-09-18`](#knitzr-devcontainerr441-amd64-2024-09-18)
 - [`knitz/r-devcontainer:r441-arm64-2024-09-18`](#knitzr-devcontainerr441-arm64-2024-09-18)
 - [`knitz/r-devcontainer:r441-amd64-2024-09-09`](#knitzr-devcontainerr441-amd64-2024-09-09)
 
