@@ -159,7 +159,7 @@ touch .devcontainer/devcontainer.json
 - R version: 4.4.1
 - RSPM date: 2024-10-25
 - Size (compressed): 1.85 GB
-- Repo commit: XXXX
+- Repo commit: 88d2974c9bb0d3905161f649498f996022481f9f
 - `start-rstudio` starts rserver on port 8787
 
 ### Included software, configuration, and R packages
