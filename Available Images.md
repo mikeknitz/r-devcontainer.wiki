@@ -1,6 +1,10 @@
 ## In this page
 
 - [Configurable options in commands](#configurable-options-in-commands)
+
+Images (newest to oldest)
+
+- [`knitz/r-devcontainer:r442-2024-11-04`](#knitzr-devcontainerr442-2024-11-04)
 - [`knitz/r-devcontainer:r441-2024-10-25`](#knitzr-devcontainerr441-2024-10-25)
 - [`knitz/r-devcontainer:r441-2024-09-23`](#knitzr-devcontainerr441-2024-09-23)
 - [`knitz/r-devcontainer:r441-amd64-2024-09-18`](#knitzr-devcontainerr441-amd64-2024-09-18)
@@ -24,6 +28,208 @@
 Typically I'll bind mount the working directory into `/workspaces/` in the container and also set that as the working directory.
 
 When using Windows, use `wsl` to enter a bash shell first before entering these commands.
+
+<br>
+
+## `knitz/r-devcontainer:r442-2024-11-04`
+
+<br>
+
+### Pull image
+
+``` bash
+docker pull knitz/r-devcontainer:r442-2024-11-04
+```
+
+<br>
+
+### Usage from terminal
+
+<br>
+
+- Disposable container in background with rserver running
+- `docker stop <container-id>` when done to stop & remove container
+
+``` bash
+docker run -d --rm \
+  -v "$(pwd):/workspaces/$(basename "$(pwd)")" \
+  -w "/workspaces/$(basename "$(pwd)")" \
+  -p 8787:8787 \
+  knitz/r-devcontainer:r442-2024-11-04 \
+  start-rstudio
+```
+
+<br>
+
+- Disposable container and open up a terminal
+- Run `start-rstudio` inside container to start rserver
+- Kill terminal to stop and delete container
+
+``` bash
+docker run -it --rm \
+  -v "$(pwd):/workspaces/$(basename "$(pwd)")" \
+  -w "/workspaces/$(basename "$(pwd)")" \
+  -p 8787:8787 \
+  knitz/r-devcontainer:r442-2024-11-04
+```
+
+<br>
+
+- Named, persistent container in background with rserver running
+- `docker stop <container-id>` when done to stop
+- `docker start <container-id>` to start it again
+- `docker rm <container-id>` to delete container
+
+``` bash
+docker run -d \
+  --name "my-container" \
+  -v "$(pwd):/workspaces/$(basename "$(pwd)")" \
+  -w "/workspaces/$(basename "$(pwd)")" \
+  -p 8787:8787 \
+  knitz/r-devcontainer:r442-2024-11-04 start-rstudio
+```
+
+<br>
+
+- Named, persistent container and open up a terminal
+- Run `start-rstudio` inside container to start rserver
+- Container will stop when this terminal is exited or use `docker stop`
+- `docker start <container-id>` to start it again
+- `docker rm <container-id>` to delete container
+
+``` bash
+docker run -it \
+  --name "my-container" \
+  -v "$(pwd):/workspaces/$(basename "$(pwd)")" \
+  -w "/workspaces/$(basename "$(pwd)") \
+  -p 8787:8787 \
+  knitz/r-devcontainer:r442-2024-11-04
+```
+
+<br>
+
+### Usage from VS Code
+
+Using Dev Containers extension, add a `devcontainer.json` specification then VS Code command: `Dev Containers: Reopen in Container`, this should drop you in the container with the host's working directory mounted inside of `/workspaces`.
+
+``` bash
+# In project directory
+mkdir .devcontainer
+touch .devcontainer/devcontainer.json
+```
+
+`.devcontainer/devcontainer.json`
+
+- `name`: Name that appears in VS Code
+- `image`: image:tag to build container from
+- `runArgs`: The --name argument will appear in list of docker containers when running `docker ps -a`. Port mapping seems to be done automagically in VS Code but you can specify here e.g., if running in terminal outside of VS Code.
+- `customizations`: VS Code extensions to install by default inside of container
+- `mounts`: Bind mounts, in addition to working directory from host
+- `remoteUser`: User to connect as
+
+
+``` json
+{
+  "name": "r-devcontainer-r442-2024-11-04",
+  "image": "knitz/r-devcontainer:r442-2024-10-25",
+  "runArgs": ["--name", "NAME-OF-CONTAINER-IN-DOCKER", "-p", "8787:8787"],
+  "customizations": {
+    "vscode": {
+      "settings": {},
+      "extensions": [
+        "reditorsupport.r",
+        "rdebugger.r-debugger"
+      ]
+    }
+  },
+  "mounts": [
+    {
+      "source": "/path/to/dir/on/host",
+      "target": "/path/to/dir/in/container",
+      "type": "bind"
+    }
+  ],
+  "remoteUser": "ubuntu"
+}
+```
+
+<br>
+
+### Info
+
+- Image built on 2024-11-05
+- Architecture: `linux/amd64` or `linux/arm64` (cross-platform build)
+- OS: Ubuntu 24.04 (Noble)
+- R version: 4.4.2
+- RSPM date: 2024-11-04
+- Repo commit: 4a2ffe5c29559a424a5018e9176475e588ed943f
+- `start-rstudio` starts rserver on port 8787, or `start-rstudio XXXX` to start on port XXXX
+
+### Included software, configuration, and R packages
+
+- RStudio server, Pandoc, and Quarto (built into base image `rocker/rstudio:4.4.2`)
+- zsh as default shell for user `ubuntu`: [common-utils · devcontainers/features · GitHub](https://github.com/devcontainers/features/tree/main/src/common-utils)
+- git: [git · devcontainers/features · GitHub](https://github.com/devcontainers/features/tree/main/src/git)
+- tmux: [tmux · duduribeiro/devcontainer-features · GitHub](https://github.com/duduribeiro/devcontainer-features/tree/main/src/tmux)
+- neovim: [neovim · duduribeiro/devcontainer-features · GitHub](https://github.com/duduribeiro/devcontainer-features/tree/main/src/neovim)
+- neofetch: [neofetch · devcontainers-contrib/features · GitHub](https://github.com/devcontainers-contrib/features/tree/main/src/neofetch)
+- Apt: `openssh-client` and `openssh-server`
+- Custom scripts sylminked to `/usr/local/bin`: `start-rstudio` and `copy-code-workspace`
+- Apt: Python3 with pip and venv
+- [radian](https://github.com/randy3k/radian) installed with pip into `/opt/venv/bin/radian` and symlinked into `/usr/local/bin` for system-wide usage
+- User installation for user `ubuntu`: [TinyTeX](https://yihui.org/tinytex/) and Chromium (`quarto install chromium`)
+- Apt: `ttf-mscorefonts-installer` for Arial fonts, etc.
+- Many R build dependencies (see `Dockerfile`)
+- Apt: `imagemagick` and `libmagick++-dev`
+- Configuration files for user `ubuntu`:
+  - `~/.lintr`
+  - `~/.Rprofile`
+  - `~/.zshrc`
+  - `~/.config/rstudio/rstudio-prefs.json`
+- R CRAN packages (+ dependencies)
+  - tidyverse
+  - devtools
+  - languageserver
+  - extrafont
+  - Cairo
+  - hexbin
+  - BiocManager
+  - imputeLCMD
+  - Hmisc
+  - magick
+  - Seurat
+  - clustree
+  - DT
+  - ggh4x
+  - ggsci
+  - ggpubr
+  - ggplotify
+  - HGNChelper
+  - openxlsx
+  - ggnewscale
+  - ggbeeswarm
+  - dendsort
+  - msigdbr
+  - hdf5r
+  - officer
+  - rsvg
+- R Bioconductor packages (version 3.20) (+ dependencies)
+  - SummarizedExperiment
+  - AnnotationDbi
+  - org.Hs.eg.db
+  - org.Mm.eg.db
+  - DESeq2
+  - clusterProfiler
+  - ComplexHeatmap
+  - limma
+  - PhosR
+  - vsn
+  - impute
+  - ggkegg
+- GitHub packages
+  - nx10/httpgd
+  - 10XGenomics/loupeR
+  - immunogenomics/presto
 
 <br>
 
